@@ -554,7 +554,7 @@
   async function saveData(){
     try{
       const payload = JSON.stringify({ marks, mode, notes, settings });
-      const result = await window.storage.set(STORAGE_KEY, payload, false);
+      const result = await supabase.set(STORAGE_KEY, payload, false);
       if(result) showSaveStatus('Tersimpan');
       else showSaveStatus('Gagal menyimpan');
     }catch(err){
@@ -565,7 +565,7 @@
 
   async function loadData(){
     try{
-      const result = await window.storage.get(STORAGE_KEY, false);
+      const result = await supabase.get(STORAGE_KEY, false);
       if(result && result.value){
         const parsed = JSON.parse(result.value);
         if(parsed && typeof parsed === 'object'){
@@ -590,7 +590,7 @@
 
   async function loadSecurity(){
     try{
-      const result = await window.storage.get(SECURITY_KEY, false);
+      const result = await supabase.get(SECURITY_KEY, false);
       if(result && result.value){
         const parsed = JSON.parse(result.value);
         return { pinHash: parsed.pinHash || null, pinEnabled: !!parsed.pinEnabled, asked: !!parsed.asked };
@@ -600,7 +600,7 @@
   }
 
   async function saveSecurity(sec){
-    try{ await window.storage.set(SECURITY_KEY, JSON.stringify(sec), false); }
+    try{ await supabase.set(SECURITY_KEY, JSON.stringify(sec), false); }
     catch(err){ console.error('Gagal menyimpan pengaturan keamanan:', err); }
   }
 
@@ -673,8 +673,8 @@
 
   document.getElementById('lockForgotBtn').addEventListener('click', async ()=>{
     if(confirm('Ini akan menghapus PIN beserta seluruh data kalender yang tersimpan pada akun ini. Lanjutkan?')){
-      await window.storage.set(SECURITY_KEY, JSON.stringify({pinHash:null,pinEnabled:false}), false);
-      await window.storage.set(STORAGE_KEY, JSON.stringify({marks:{}, mode:'haid', notes:{}, settings:{notifEnabled:false,remindDaysBefore:3,pinEnabled:false}}), false);
+      await supabase.set(SECURITY_KEY, JSON.stringify({pinHash:null,pinEnabled:false}), false);
+      await supabase.set(STORAGE_KEY, JSON.stringify({marks:{}, mode:'haid', notes:{}, settings:{notifEnabled:false,remindDaysBefore:3,pinEnabled:false}}), false);
       securityState = { pinHash:null, pinEnabled:false };
       hideLock();
       marks = {}; notes = {}; mode='haid'; settings = { notifEnabled:false, remindDaysBefore:3, pinEnabled:false };
