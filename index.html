@@ -213,8 +213,8 @@
 
   footer{max-width:980px; margin:34px auto 0; text-align:center; font-size:11px; color:#9a8a72; line-height:1.7;}
 
-  /* ===================== LOGIN / LOCK SCREEN ===================== */
-  #lockScreen{
+  /* ===================== AUTH / LOGIN SCREEN ===================== */
+  #authScreen{
     position:fixed; inset:0; z-index:999;
     background:
       radial-gradient(circle at 15% 8%, rgba(185,151,91,0.14), transparent 40%),
@@ -222,125 +222,77 @@
       var(--parchment);
     display:flex; align-items:center; justify-content:center; padding:20px;
   }
-  .lockCard{
+  .authCard{
     width:100%; max-width:360px; background:#fffdf6; border:1px solid var(--gold);
-    border-radius:6px; padding:30px 26px; box-shadow:0 18px 40px -20px rgba(74,14,24,0.4); text-align:center;
+    border-radius:6px; padding:30px 26px; box-shadow:0 18px 40px -20px rgba(74,14,24,0.4);
   }
-  .lockCard .eyebrow{font-size:10.5px; letter-spacing:.22em; text-transform:uppercase; color:var(--maroon); font-weight:600;}
-  .lockCard h2{font-family:'Amiri', serif; color:var(--maroon-deep); margin:6px 0 4px; font-size:24px;}
-  .lockCard p.desc{font-size:12.5px; color:var(--ink-soft); margin:0 0 18px; line-height:1.55;}
-  .pinInput{
-    width:100%; font-size:22px; letter-spacing:.5em; text-align:center; padding:12px 10px;
+  .authCard .eyebrow{font-size:10.5px; letter-spacing:.22em; text-transform:uppercase; color:var(--maroon); font-weight:600; text-align:center;}
+  .authCard h2{font-family:'Amiri', serif; color:var(--maroon-deep); margin:6px 0 4px; font-size:24px; text-align:center;}
+  .authCard p.desc{font-size:12.5px; color:var(--ink-soft); margin:0 0 18px; line-height:1.55; text-align:center;}
+  .authField{margin-bottom:12px;}
+  .authField label{display:block; font-size:11px; color:var(--ink-soft); margin-bottom:4px;}
+  .authField input{
+    width:100%; font-size:14px; padding:10px 12px;
     border:1px solid var(--gold); border-radius:6px; background:#fbf6ea; color:var(--ink);
-    font-family:'Jost',sans-serif; margin-bottom:10px;
+    font-family:'Jost',sans-serif;
   }
-  .pinInput:focus{outline:none; border-color:var(--maroon);}
-  .lockBtn{
+  .authField input:focus{outline:none; border-color:var(--maroon);}
+  .authBtn{
     width:100%; padding:11px; border-radius:20px; border:1px solid var(--maroon);
     background:var(--maroon); color:#fdf5ee; font-family:'Jost',sans-serif; font-size:13px;
     cursor:pointer; margin-top:4px; transition:.15s;
   }
-  .lockBtn:hover{background:var(--maroon-deep);}
-  .lockBtn.ghost{background:transparent; color:var(--maroon); margin-top:8px;}
-  .lockBtn.ghost:hover{background:var(--gold-light);}
-  .lockError{font-size:11.5px; color:var(--clay); min-height:16px; margin-bottom:6px;}
-  .lockNote{font-size:10.8px; color:#9a8a72; font-style:italic; margin-top:16px; line-height:1.5;}
+  .authBtn:hover{background:var(--maroon-deep);}
+  .authBtn:disabled{opacity:.6; cursor:not-allowed;}
+  .authBtn.ghost{background:transparent; color:var(--maroon); margin-top:8px;}
+  .authBtn.ghost:hover{background:var(--gold-light);}
+  .authError{font-size:11.5px; color:var(--clay); min-height:16px; margin-bottom:6px; text-align:center;}
+  .authMsg{font-size:11.5px; color:var(--sage); min-height:16px; margin-bottom:6px; text-align:center;}
+  .authNote{font-size:10.8px; color:#9a8a72; font-style:italic; margin-top:16px; line-height:1.5; text-align:center;}
+  .authSwitch{font-size:11.5px; text-align:center; margin-top:6px; color:var(--ink-soft);}
+  .authSwitch a{color:var(--maroon); cursor:pointer; text-decoration:underline;}
 
-  /* ===================== BANNERS (prediction / notification) ===================== */
-  .banner{
-    max-width:980px; margin:0 auto 18px; border-radius:6px; padding:14px 18px;
-    font-size:12.8px; line-height:1.55; display:flex; gap:12px; align-items:flex-start;
-    border:1px solid var(--gold); background:#fffdf6; box-shadow:0 8px 20px -16px rgba(74,14,24,0.3);
+  .topbar{max-width:980px; margin:0 auto 14px; display:flex; justify-content:flex-end; align-items:center; gap:10px;}
+  .topbar .userEmail{font-size:11.5px; color:var(--ink-soft);}
+  .topbar button{
+    font-family:'Jost',sans-serif; font-size:11.5px; padding:6px 14px; border-radius:20px;
+    border:1px solid var(--maroon); background:transparent; color:var(--maroon); cursor:pointer;
   }
-  .banner .icon{font-size:18px; line-height:1;}
-  .banner b{color:var(--maroon-deep);}
-  .banner.predict{border-left:4px solid var(--sage);}
-  .banner.remind{border-left:4px solid var(--wait); background:var(--wait-light);}
-  .banner .close{margin-left:auto; cursor:pointer; color:var(--ink-soft); font-size:15px; background:none; border:none;}
-
-  /* ===================== STATISTICS ===================== */
-  .stats-wrap{
-    max-width:980px; margin:26px auto 0; background:#fffdf6; border:1px solid var(--gold);
-    border-radius:2px; padding:20px 22px; box-shadow:0 12px 30px -22px rgba(74,14,24,0.35);
-  }
-  .stats-wrap h2{font-family:'Amiri', serif; font-size:19px; color:var(--maroon-deep); margin:0 0 3px;}
-  .stats-wrap p.sub{font-size:11.5px; color:var(--ink-soft); margin:0 0 16px;}
-  .statCards{display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:12px; margin-bottom:20px;}
-  .statCard{background:#fbf6ea; border:1px solid var(--gold-light); border-radius:6px; padding:13px 14px; text-align:center;}
-  .statCard .num{font-family:'Amiri', serif; font-size:24px; font-weight:700; color:var(--maroon-deep); display:block;}
-  .statCard .lbl{font-size:10.8px; color:var(--ink-soft); text-transform:uppercase; letter-spacing:.04em;}
-  .chartBars{display:flex; align-items:flex-end; gap:6px; height:110px; padding:0 4px; border-bottom:1px solid var(--gold-light); margin-bottom:6px;}
-  .chartBars .bar{flex:1; background:linear-gradient(180deg, var(--gold), var(--maroon)); border-radius:3px 3px 0 0; position:relative; min-height:3px;}
-  .chartBars .bar span{position:absolute; top:-16px; left:0; right:0; text-align:center; font-size:9.5px; color:var(--ink-soft);}
-  .chartLabels{display:flex; gap:6px; padding:0 4px; margin-bottom:18px;}
-  .chartLabels span{flex:1; text-align:center; font-size:9px; color:var(--ink-soft);}
-  .predictBox{
-    background:var(--sage-light); border:1px solid var(--sage); border-radius:6px; padding:14px 16px; font-size:12.8px; color:var(--ink);
-  }
-  .predictBox b{color:var(--sage);}
-  .stats-empty{text-align:center; color:#9a8a72; font-style:italic; font-size:13px; padding:20px;}
-
-  /* ===================== NOTES (pencatatan gejala) ===================== */
-  .noteBar{display:flex; gap:8px; align-items:center; margin-top:10px; flex-wrap:wrap;}
-  .noteBar select, .noteBar input[type=text]{
-    font-family:'Jost',sans-serif; font-size:11.5px; padding:6px 8px; border:1px solid var(--gold); border-radius:5px; background:#fbf6ea; color:var(--ink);
-  }
-  .chip{display:inline-block; padding:4px 10px; border-radius:14px; border:1px solid var(--gold); font-size:10.8px; cursor:pointer; margin:2px 3px 2px 0; background:#fbf6ea; color:var(--ink-soft); transition:.12s;}
-  .chip.on{background:var(--maroon); color:#fdf5ee; border-color:var(--maroon);}
-  .noteList{margin-top:10px; font-size:11.8px;}
-  .noteItem{padding:7px 10px; border-left:2px solid var(--gold); margin-bottom:6px; background:#fbf6ea; border-radius:0 4px 4px 0;}
-  .noteItem .d{font-weight:600; color:var(--maroon-deep);}
-
-  /* ===================== SECURITY & PRIVACY ===================== */
-  .security-wrap{
-    max-width:980px; margin:26px auto 0; background:#fffdf6; border:1px solid var(--gold);
-    border-radius:2px; padding:20px 22px; box-shadow:0 12px 30px -22px rgba(74,14,24,0.35);
-  }
-  .security-wrap h2{font-family:'Amiri', serif; font-size:19px; color:var(--maroon-deep); margin:0 0 3px;}
-  .security-wrap p.sub{font-size:11.5px; color:var(--ink-soft); margin:0 0 16px;}
-  .secRow{display:flex; align-items:center; justify-content:space-between; gap:14px; padding:12px 0; border-bottom:1px dotted var(--gold-light); flex-wrap:wrap;}
-  .secRow:last-of-type{border-bottom:none;}
-  .secRow .t{font-size:12.8px; color:var(--ink); font-weight:600;}
-  .secRow .d{font-size:11.3px; color:var(--ink-soft); margin-top:2px; max-width:520px;}
-  .switch{position:relative; width:42px; height:23px; flex:0 0 auto;}
-  .switch input{opacity:0; width:0; height:0;}
-  .slider{position:absolute; cursor:pointer; inset:0; background:#d9cdb4; border-radius:20px; transition:.15s;}
-  .slider:before{content:""; position:absolute; width:17px; height:17px; left:3px; top:3px; background:#fff; border-radius:50%; transition:.15s;}
-  .switch input:checked + .slider{background:var(--sage);}
-  .switch input:checked + .slider:before{transform:translateX(19px);}
-  .secBtnRow{display:flex; gap:10px; flex-wrap:wrap; margin-top:4px;}
-  .secBtnRow button{font-family:'Jost',sans-serif; font-size:11.5px; padding:7px 14px; border-radius:20px; cursor:pointer; transition:.15s;}
-  .btnOutline{border:1px solid var(--maroon); background:transparent; color:var(--maroon);}
-  .btnOutline:hover{background:var(--maroon); color:#fdf5ee;}
-  .btnDanger{border:1px solid var(--clay); background:transparent; color:var(--clay);}
-  .btnDanger:hover{background:var(--clay); color:#fff;}
-  .privacyNote{font-size:11.3px; color:var(--ink-soft); line-height:1.6; background:#fbf6ea; border-left:2px solid var(--gold); padding:10px 14px; margin-top:14px; border-radius:0 4px 4px 0;}
+  .topbar button:hover{background:var(--maroon); color:#fdf5ee;}
 </style>
 </head>
 <body>
 
-<!-- ===================== FORM LOGIN / KUNCI PRIVASI ===================== -->
-<div id="lockScreen" style="display:none;">
-  <div class="lockCard">
-    <div class="eyebrow">Privasi Terjaga</div>
-    <h2 id="lockTitle">Buka Kalender</h2>
-    <p class="desc" id="lockDesc">Masukkan PIN untuk membuka catatan pribadi Anda.</p>
-    <div class="lockError" id="lockError"></div>
-    <input type="password" inputmode="numeric" maxlength="6" class="pinInput" id="pinInput" placeholder="&middot;&middot;&middot;&middot;">
-    <input type="password" inputmode="numeric" maxlength="6" class="pinInput" id="pinInputConfirm" placeholder="Ulangi PIN" style="display:none;">
-    <button class="lockBtn" id="lockSubmitBtn">Buka</button>
-    <button class="lockBtn ghost" id="lockSkipBtn">Lewati, gunakan tanpa PIN</button>
-    <button class="lockBtn ghost" id="lockForgotBtn" style="display:none;">Lupa PIN? Hapus &amp; mulai ulang data</button>
-    <p class="lockNote">PIN hanya tersimpan di perangkat/akun Anda dalam bentuk terenkripsi (hash), bukan teks biasa. Tidak dikirim ke server mana pun.</p>
+<!-- ===================== LOGIN / REGISTER (Supabase Auth) ===================== -->
+<div id="authScreen">
+  <div class="authCard">
+    <div class="eyebrow">Kalender Haid &amp; Nifas</div>
+    <h2 id="authTitle">Masuk</h2>
+    <p class="desc" id="authDesc">Masuk untuk menyimpan catatan Anda ke database dan membukanya kembali di perangkat mana pun.</p>
+
+    <div class="authError" id="authError"></div>
+    <div class="authMsg" id="authMsg"></div>
+
+    <div class="authField">
+      <label for="authEmail">Email</label>
+      <input type="email" id="authEmail" autocomplete="email" placeholder="nama@email.com">
+    </div>
+    <div class="authField">
+      <label for="authPassword">Kata sandi</label>
+      <input type="password" id="authPassword" autocomplete="current-password" placeholder="Minimal 6 karakter">
+    </div>
+
+    <button class="authBtn" id="authSubmitBtn">Masuk</button>
+    <p class="authSwitch" id="authSwitchText">Belum punya akun? <a id="authSwitchLink">Daftar di sini</a></p>
+    <p class="authNote">Data Anda disimpan aman di Supabase dan dilindungi Row Level Security &mdash; hanya Anda yang bisa membaca atau mengubah catatan milik akun Anda.</p>
   </div>
 </div>
 
-<div class="wrap">
+<div class="wrap" id="appWrap" style="display:none;">
 
-  <div id="notifBanner" class="banner remind" style="display:none;">
-    <span class="icon">&#128276;</span>
-    <div id="notifBannerText" style="flex:1;"></div>
-    <button class="close" onclick="document.getElementById('notifBanner').style.display='none'">&times;</button>
+  <div class="topbar">
+    <span class="userEmail" id="userEmailLabel"></span>
+    <button id="logoutBtn">Keluar</button>
   </div>
 
   <header>
@@ -380,19 +332,6 @@
         <button id="resetBtn">Ulangi dari awal</button>
         <span class="savestatus" id="saveStatus"></span>
       </div>
-
-      <details style="margin-top:18px;">
-        <summary>Catatan gejala harian (opsional)</summary>
-        <div class="noteBar">
-          <select id="noteDateSelect"></select>
-        </div>
-        <div id="symptomChips" style="margin-top:8px;"></div>
-        <div class="noteBar">
-          <input type="text" id="noteFreeText" placeholder="Catatan bebas (mis. nyeri hari ke-2)..." style="flex:1;">
-          <button id="noteSaveBtn" class="lockBtn" style="width:auto; padding:7px 16px; font-size:11.5px;">Simpan</button>
-        </div>
-        <div class="noteList" id="noteList"></div>
-      </details>
     </div>
 
     <div class="hashiyah" id="hashiyah">
@@ -417,54 +356,22 @@
     <div id="episodeList"></div>
   </div>
 
-  <div class="stats-wrap">
-    <h2>Statistik &amp; Perkiraan Periode</h2>
-    <p class="sub">Dihitung otomatis dari riwayat masa haid yang sah (khusus Mode Haid)</p>
-    <div id="statsBody"></div>
-  </div>
-
-  <div class="security-wrap">
-    <h2>Keamanan &amp; Privasi</h2>
-    <p class="sub">Kontrol atas data pribadi Anda</p>
-
-    <div class="secRow">
-      <div>
-        <div class="t">Kunci PIN</div>
-        <div class="d">Wajibkan PIN setiap kali membuka aplikasi ini di perangkat/akun ini.</div>
-      </div>
-      <label class="switch"><input type="checkbox" id="pinToggle"><span class="slider"></span></label>
-    </div>
-
-    <div class="secRow">
-      <div>
-        <div class="t">Notifikasi pengingat</div>
-        <div class="d">Ingatkan beberapa hari sebelum perkiraan haid berikutnya dan saat masa suci telah genap.</div>
-      </div>
-      <label class="switch"><input type="checkbox" id="notifToggle"><span class="slider"></span></label>
-    </div>
-
-    <div class="secRow">
-      <div>
-        <div class="t">Kelola data</div>
-        <div class="d">Semua data (tanggal, catatan, PIN) hanya tersimpan pada akun/perangkat Anda sendiri &mdash; tidak dibagikan ke pengguna lain maupun pihak ketiga.</div>
-      </div>
-      <div class="secBtnRow">
-        <button class="btnOutline" id="changePinBtn">Ubah PIN</button>
-        <button class="btnDanger" id="wipeBtn">Hapus Semua Data</button>
-      </div>
-    </div>
-
-    <p class="privacyNote">
-      <b>Catatan privasi:</b> Data disimpan melalui penyimpanan pribadi milik akun Anda (tidak dibagikan/shared) dan PIN hanya disimpan sebagai hash satu-arah, sehingga PIN asli tidak pernah tersimpan atau bisa dibaca ulang oleh siapa pun. Jika PIN lupa, satu-satunya cara membuka kembali adalah menghapus data melalui tombol "Lupa PIN" pada layar kunci.
-    </p>
-  </div>
-
   <footer>
     Alat bantu edukasi berdasarkan kaidah fiqih dalam kitab di atas, bukan fatwa untuk kasus pribadi.<br>
     Untuk kondisi lanjutan (mubtada&rsquo;ah, mu&rsquo;tadah, mutahayyirah, istihadah bersambung, dsb.) kembali rujuk kitab Pelajaran 6&ndash;8 atau tanyakan kepada ustadz/ustadzah yang kompeten.
   </footer>
 
 </div>
+
+<!-- ===================== SUPABASE CLIENT ===================== -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+  // Kredensial project Supabase Anda
+  const SUPABASE_URL = 'https://jnieihaxcrwlmjlnlsey.supabase.co';
+  const SUPABASE_ANON_KEY = 'sb_publishable_-7sW0Goz9ION8snzPaLiBw_Baw1Nv-S';
+
+  const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+</script>
 
 <script>
 (function(){
@@ -527,19 +434,10 @@
 
   let mode = 'haid';
   let marks = {};              // key "y-m-d" -> 1 (penuh) | 2 (sebagian)
-  let notes = {};              // key "y-m-d" -> { symptoms:[...], text:'...' }
-  let settings = { notifEnabled:false, remindDaysBefore:3, pinEnabled:false };
   let current = new Date();
   current.setDate(1);
+  let currentUser = null;      // diisi setelah login berhasil
 
-  const SYMPTOM_OPTIONS = ['Kram','Pusing','Nyeri Punggung','Mood Berubah','Jerawat','Lelah','Mual'];
-
-  // ================= DATABASE (personal storage, tersimpan per akun/perangkat) =================
-  // Skema:
-  //   'kalender-haid-data'     -> { marks, mode, notes, settings }   (shared:false = privat milik akun ini)
-  //   'kalender-haid-security' -> { pinHash, pinEnabled }            (PIN disimpan sebagai hash, bukan teks asli)
-  const STORAGE_KEY = 'kalender-haid-data';
-  const SECURITY_KEY = 'kalender-haid-security';
   const saveStatusEl = () => document.getElementById('saveStatus');
 
   function showSaveStatus(text){
@@ -551,149 +449,88 @@
     showSaveStatus._t = setTimeout(()=> el.classList.remove('show'), 1800);
   }
 
-  async function saveData(){
-    try{
-      const payload = JSON.stringify({ marks, mode, notes, settings });
-      const result = await window.storage.set(STORAGE_KEY, payload, false);
-      if(result) showSaveStatus('Tersimpan');
-      else showSaveStatus('Gagal menyimpan');
-    }catch(err){
-      console.error('Gagal menyimpan data:', err);
-      showSaveStatus('Gagal menyimpan');
-    }
-  }
+  // ================= CRUD ke SUPABASE =================
+  // Tabel: cycle_marks(user_id, mark_date, status)  |  user_settings(user_id, active_mode)
+  // (Skema lengkap ada di file supabase-schema.sql yang sudah dibuat sebelumnya)
 
+  const STATUS_MAP = { 1:'penuh', 2:'sebagian' };
+  const STATUS_MAP_REV = { 'penuh':1, 'sebagian':2 };
+
+  // READ — dipanggil sekali setelah login, mengambil semua tanda + mode aktif milik user ini
   async function loadData(){
-    try{
-      const result = await window.storage.get(STORAGE_KEY, false);
-      if(result && result.value){
-        const parsed = JSON.parse(result.value);
-        if(parsed && typeof parsed === 'object'){
-          marks = parsed.marks || {};
-          mode = parsed.mode === 'nifas' ? 'nifas' : 'haid';
-          notes = parsed.notes || {};
-          settings = Object.assign({ notifEnabled:false, remindDaysBefore:3, pinEnabled:false }, parsed.settings || {});
-        }
-      }
-    }catch(err){
-      // key belum pernah dibuat / tidak ada data tersimpan sebelumnya — mulai kosong
-      marks = {}; mode = 'haid'; notes = {};
-      settings = { notifEnabled:false, remindDaysBefore:3, pinEnabled:false };
-    }
-  }
+    marks = {};
+    mode = 'haid';
+    if(!currentUser) return;
 
-  // ================= KEAMANAN & PRIVASI (PIN / form login) =================
-  async function sha256Hex(str){
-    const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
-    return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');
-  }
+    const { data: markRows, error: markErr } = await sb
+      .from('cycle_marks')
+      .select('mark_date, status')
+      .eq('user_id', currentUser.id);
 
-  async function loadSecurity(){
-    try{
-      const result = await window.storage.get(SECURITY_KEY, false);
-      if(result && result.value){
-        const parsed = JSON.parse(result.value);
-        return { pinHash: parsed.pinHash || null, pinEnabled: !!parsed.pinEnabled, asked: !!parsed.asked };
-      }
-    }catch(err){ /* belum ada PIN tersimpan */ }
-    return { pinHash:null, pinEnabled:false, asked:false };
-  }
-
-  async function saveSecurity(sec){
-    try{ await window.storage.set(SECURITY_KEY, JSON.stringify(sec), false); }
-    catch(err){ console.error('Gagal menyimpan pengaturan keamanan:', err); }
-  }
-
-  let securityState = { pinHash:null, pinEnabled:false };
-
-  function showLock(mode, msg){
-    const lock = document.getElementById('lockScreen');
-    const title = document.getElementById('lockTitle');
-    const desc = document.getElementById('lockDesc');
-    const confirmInput = document.getElementById('pinInputConfirm');
-    const forgotBtn = document.getElementById('lockForgotBtn');
-    const skipBtn = document.getElementById('lockSkipBtn');
-    lock.style.display = 'flex';
-    document.getElementById('lockError').textContent = msg || '';
-    document.getElementById('pinInput').value = '';
-    confirmInput.value = '';
-    if(mode === 'create'){
-      title.textContent = 'Amankan Catatan Anda';
-      desc.textContent = 'Buat PIN 4-6 digit agar catatan pribadi ini hanya bisa dibuka oleh Anda.';
-      confirmInput.style.display = 'block';
-      forgotBtn.style.display = 'none';
-      skipBtn.style.display = 'block';
-      document.getElementById('lockSubmitBtn').textContent = 'Buat PIN';
+    if(markErr){
+      console.error('Gagal memuat tanda haid:', markErr);
+      showSaveStatus('Gagal memuat data');
     } else {
-      title.textContent = 'Buka Kalender';
-      desc.textContent = 'Masukkan PIN untuk membuka catatan pribadi Anda.';
-      confirmInput.style.display = 'none';
-      forgotBtn.style.display = 'block';
-      skipBtn.style.display = 'none';
-      document.getElementById('lockSubmitBtn').textContent = 'Buka';
+      (markRows || []).forEach(row=>{
+        const [y,m,d] = row.mark_date.split('-').map(Number);
+        marks[key(y, m-1, d)] = STATUS_MAP_REV[row.status] || 0;
+      });
     }
-    document.getElementById('pinInput').focus();
+
+    const { data: settingsRow, error: settingsErr } = await sb
+      .from('user_settings')
+      .select('active_mode')
+      .eq('user_id', currentUser.id)
+      .maybeSingle();
+
+    if(!settingsErr && settingsRow) mode = settingsRow.active_mode === 'nifas' ? 'nifas' : 'haid';
   }
 
-  function hideLock(){ document.getElementById('lockScreen').style.display = 'none'; }
+  // CREATE / UPDATE satu tanda tanggal (upsert)
+  async function upsertMark(k, status){
+    if(!currentUser) return;
+    const [y,m,d] = k.split('-').map(Number);
+    const markDate = `${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+    const { error } = await sb.from('cycle_marks').upsert({
+      user_id: currentUser.id,
+      mark_date: markDate,
+      status: STATUS_MAP[status]
+    }, { onConflict: 'user_id,mark_date' });
 
-  document.getElementById('lockSubmitBtn').addEventListener('click', async ()=>{
-    const pin = document.getElementById('pinInput').value.trim();
-    const errEl = document.getElementById('lockError');
-    if(!securityState.pinEnabled){
-      // membuat PIN baru
-      const confirmPin = document.getElementById('pinInputConfirm').value.trim();
-      if(pin.length < 4){ errEl.textContent = 'PIN minimal 4 digit.'; return; }
-      if(pin !== confirmPin){ errEl.textContent = 'Konfirmasi PIN tidak sama.'; return; }
-      securityState = { pinHash: await sha256Hex(pin), pinEnabled:true };
-      await saveSecurity(securityState);
-      settings.pinEnabled = true;
-      hideLock();
-      await loadData();
-      startApp();
-    } else {
-      const h = await sha256Hex(pin);
-      if(h === securityState.pinHash){
-        hideLock();
-        await loadData();
-        startApp();
-      } else {
-        errEl.textContent = 'PIN salah, silakan coba lagi.';
-      }
-    }
-  });
+    if(error){ console.error('Gagal menyimpan tanda:', error); showSaveStatus('Gagal menyimpan'); }
+    else showSaveStatus('Tersimpan');
+  }
 
-  document.getElementById('lockSkipBtn').addEventListener('click', async ()=>{
-    securityState = { pinHash:null, pinEnabled:false, asked:true };
-    await saveSecurity(securityState);
-    hideLock();
-    await loadData();
-    startApp();
-  });
+  // DELETE satu tanda tanggal
+  async function deleteMark(k){
+    if(!currentUser) return;
+    const [y,m,d] = k.split('-').map(Number);
+    const markDate = `${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+    const { error } = await sb.from('cycle_marks')
+      .delete()
+      .eq('user_id', currentUser.id)
+      .eq('mark_date', markDate);
 
-  document.getElementById('lockForgotBtn').addEventListener('click', async ()=>{
-    if(confirm('Ini akan menghapus PIN beserta seluruh data kalender yang tersimpan pada akun ini. Lanjutkan?')){
-      await window.storage.set(SECURITY_KEY, JSON.stringify({pinHash:null,pinEnabled:false}), false);
-      await window.storage.set(STORAGE_KEY, JSON.stringify({marks:{}, mode:'haid', notes:{}, settings:{notifEnabled:false,remindDaysBefore:3,pinEnabled:false}}), false);
-      securityState = { pinHash:null, pinEnabled:false };
-      hideLock();
-      marks = {}; notes = {}; mode='haid'; settings = { notifEnabled:false, remindDaysBefore:3, pinEnabled:false };
-      startApp();
-    }
-  });
+    if(error){ console.error('Gagal menghapus tanda:', error); showSaveStatus('Gagal menghapus'); }
+    else showSaveStatus('Tersimpan');
+  }
 
-  async function initSecurityGate(){
-    securityState = await loadSecurity();
-    if(securityState.pinEnabled){
-      showLock('unlock');
-    } else if(!securityState.asked){
-      // pertama kali dibuka: tawarkan opsi bikin PIN, tidak memblokir jika dilewati
-      showLock('create');
-    } else {
-      // pengguna sudah pernah memilih "tanpa PIN" sebelumnya
-      await loadData();
-      startApp();
-    }
+  // DELETE semua tanda milik user (tombol "Ulangi dari awal")
+  async function deleteAllMarks(){
+    if(!currentUser) return;
+    const { error } = await sb.from('cycle_marks').delete().eq('user_id', currentUser.id);
+    if(error){ console.error('Gagal menghapus semua tanda:', error); showSaveStatus('Gagal menghapus'); }
+    else showSaveStatus('Semua tanda dihapus');
+  }
+
+  // UPDATE mode aktif (upsert ke user_settings)
+  async function saveActiveMode(m){
+    if(!currentUser) return;
+    const { error } = await sb.from('user_settings').upsert({
+      user_id: currentUser.id,
+      active_mode: m
+    }, { onConflict: 'user_id' });
+    if(error) console.error('Gagal menyimpan mode:', error);
   }
 
   const daysGrid = document.getElementById('daysGrid');
@@ -722,7 +559,7 @@
     document.getElementById('modeNifas').classList.toggle('active', m==='nifas');
     renderHashiyah();
     render();
-    saveData();
+    saveActiveMode(m);
   }
 
   function renderHashiyah(){
@@ -781,10 +618,9 @@
       cell.addEventListener('click', ()=>{
         const s = marks[k] || 0;
         const next = (s+1)%3;
-        if(next===0) delete marks[k];
-        else marks[k] = next;
+        if(next===0){ delete marks[k]; deleteMark(k); }
+        else { marks[k] = next; upsertMark(k, next); }
         render();
-        saveData();
       });
       daysGrid.appendChild(cell);
     }
@@ -793,234 +629,10 @@
   document.getElementById('prevBtn').addEventListener('click', ()=>{ current.setMonth(current.getMonth()-1); render(); });
   document.getElementById('nextBtn').addEventListener('click', ()=>{ current.setMonth(current.getMonth()+1); render(); });
   document.getElementById('resetBtn').addEventListener('click', ()=>{
-    if(confirm('Hapus semua tanda yang sudah dibuat?')){ marks = {}; render(); saveData(); }
-  });
-
-  // ================= PENCATATAN GEJALA (catatan tambahan per tanggal) =================
-  function populateNoteDateSelect(){
-    const sel = document.getElementById('noteDateSelect');
-    if(!sel) return;
-    const y = current.getFullYear(), m = current.getMonth();
-    const totalDays = new Date(y, m+1, 0).getDate();
-    const prevVal = sel.value;
-    sel.innerHTML = '';
-    for(let d=1; d<=totalDays; d++){
-      const opt = document.createElement('option');
-      opt.value = key(y,m,d);
-      opt.textContent = d + ' ' + monthNames[m] + ' ' + y;
-      sel.appendChild(opt);
-    }
-    if(prevVal && [...sel.options].some(o=>o.value===prevVal)) sel.value = prevVal;
-    renderSymptomChips();
-  }
-
-  let activeSymptoms = [];
-  function renderSymptomChips(){
-    const wrap = document.getElementById('symptomChips');
-    if(!wrap) return;
-    const sel = document.getElementById('noteDateSelect');
-    const existing = notes[sel.value];
-    activeSymptoms = existing ? (existing.symptoms || []).slice() : [];
-    document.getElementById('noteFreeText').value = existing ? (existing.text || '') : '';
-    wrap.innerHTML = '';
-    SYMPTOM_OPTIONS.forEach(s=>{
-      const chip = document.createElement('span');
-      chip.className = 'chip' + (activeSymptoms.includes(s) ? ' on' : '');
-      chip.textContent = s;
-      chip.addEventListener('click', ()=>{
-        if(activeSymptoms.includes(s)) activeSymptoms = activeSymptoms.filter(x=>x!==s);
-        else activeSymptoms.push(s);
-        chip.classList.toggle('on');
-      });
-      wrap.appendChild(chip);
-    });
-  }
-
-  function renderNoteList(){
-    const listEl = document.getElementById('noteList');
-    if(!listEl) return;
-    const y = current.getFullYear(), m = current.getMonth();
-    const entries = Object.keys(notes)
-      .filter(k=>{ const d = dateFromKey(k); return d.getFullYear()===y && d.getMonth()===m; })
-      .sort((a,b)=> dateFromKey(a)-dateFromKey(b));
-    if(!entries.length){ listEl.innerHTML = '<p style="color:#9a8a72;font-style:italic;margin:8px 0 0;">Belum ada catatan gejala bulan ini.</p>'; return; }
-    listEl.innerHTML = entries.map(k=>{
-      const n = notes[k]; const d = dateFromKey(k);
-      const symp = (n.symptoms||[]).join(', ');
-      return `<div class="noteItem"><span class="d">${fmt(d)}</span>${symp ? ' &mdash; '+symp : ''}${n.text ? '<br>'+n.text : ''}</div>`;
-    }).join('');
-  }
-
-  const noteDateSelectEl = document.getElementById('noteDateSelect');
-  if(noteDateSelectEl) noteDateSelectEl.addEventListener('change', renderSymptomChips);
-
-  const noteSaveBtnEl = document.getElementById('noteSaveBtn');
-  if(noteSaveBtnEl) noteSaveBtnEl.addEventListener('click', ()=>{
-    const sel = document.getElementById('noteDateSelect');
-    const text = document.getElementById('noteFreeText').value.trim();
-    if(!activeSymptoms.length && !text){ delete notes[sel.value]; }
-    else notes[sel.value] = { symptoms: activeSymptoms.slice(), text };
-    renderNoteList();
-    saveData();
-    showSaveStatus('Catatan tersimpan');
-  });
-
-  // ================= PERHITUNGAN PERKIRAAN PERIODE & STATISTIK =================
-  function computeStats(){
-    // hanya masa yang sah (valid) dan dari Mode Haid yang dipakai untuk rata-rata siklus,
-    // karena nifas bersifat sekali per kelahiran dan tidak siklik.
-    const result = computeTimeline();
-    const validEpisodes = result.episodes.filter(e=>e.valid).sort((a,b)=>a.start-b.start);
-    return { result, validEpisodes };
-  }
-
-  function renderStats(){
-    const body = document.getElementById('statsBody');
-    if(!body) return;
-    const cfg = MODES[mode];
-    if(mode === 'nifas'){
-      body.innerHTML = '<div class="stats-empty">Perkiraan periode &amp; statistik siklus hanya tersedia pada Mode Haid, karena nifas terjadi sekali setelah melahirkan dan tidak berulang secara siklik.</div>';
-      dismissNotifBanner();
-      return;
-    }
-    const { validEpisodes } = computeStats();
-    if(validEpisodes.length < 1){
-      body.innerHTML = '<div class="stats-empty">Tandai minimal satu masa haid yang sah untuk melihat statistik dan perkiraan periode berikutnya.</div>';
-      dismissNotifBanner();
-      return;
-    }
-
-    // durasi tiap masa (hari)
-    const durations = validEpisodes.map(e=>e.span);
-    const avgDur = durations.reduce((a,b)=>a+b,0) / durations.length;
-
-    // panjang siklus = jarak antar tanggal mulai haid berurutan
-    const cycles = [];
-    for(let i=1;i<validEpisodes.length;i++){
-      cycles.push(Math.round((validEpisodes[i].start - validEpisodes[i-1].start)/DAY_MS));
-    }
-    const avgCycle = cycles.length ? cycles.reduce((a,b)=>a+b,0)/cycles.length : null;
-
-    let cardsHtml = `
-      <div class="statCards">
-        <div class="statCard"><span class="num">${validEpisodes.length}</span><span class="lbl">Masa Tercatat</span></div>
-        <div class="statCard"><span class="num">${avgDur.toFixed(1)}</span><span class="lbl">Rata&ndash;rata Lama (hari)</span></div>
-        <div class="statCard"><span class="num">${avgCycle ? avgCycle.toFixed(1) : '&ndash;'}</span><span class="lbl">Rata&ndash;rata Siklus (hari)</span></div>
-        <div class="statCard"><span class="num">${cycles.length ? Math.min(...cycles) : '&ndash;'}&ndash;${cycles.length ? Math.max(...cycles) : ''}</span><span class="lbl">Rentang Siklus (hari)</span></div>
-      </div>
-    `;
-
-    let chartHtml = '';
-    if(cycles.length){
-      const maxC = Math.max(...cycles);
-      chartHtml += '<div class="chartBars">' + cycles.map(c=>{
-        const h = Math.max(6, Math.round((c/maxC)*100));
-        return `<div class="bar" style="height:${h}px;"><span>${c}</span></div>`;
-      }).join('') + '</div>';
-      chartHtml += '<div class="chartLabels">' + cycles.map((c,i)=>`<span>Siklus ${i+1}</span>`).join('') + '</div>';
-    }
-
-    let predictHtml = '';
-    let predictedStart = null;
-    if(avgCycle){
-      const last = validEpisodes[validEpisodes.length-1];
-      predictedStart = addDays(last.start, Math.round(avgCycle));
-      const predictedEnd = addDays(predictedStart, Math.round(avgDur)-1);
-      const today = new Date(); today.setHours(0,0,0,0);
-      const daysLeft = Math.round((predictedStart - today)/DAY_MS);
-      predictHtml = `
-        <div class="predictBox">
-          <b>Perkiraan haid berikutnya:</b> ${fmt(predictedStart)} &ndash; ${fmt(predictedEnd)}
-          (${daysLeft >= 0 ? 'sekitar ' + daysLeft + ' hari lagi' : 'sudah melewati perkiraan, periksa kembali catatan Anda'}).<br>
-          <span style="font-size:11px; color:var(--ink-soft);">Perkiraan ini murni statistik dari rata&ndash;rata siklus sebelumnya, bukan kepastian syar&rsquo;i &mdash; tetap gunakan tanda darah aktual sebagai acuan hukum.</span>
-        </div>`;
-    } else {
-      predictHtml = '<div class="predictBox">Catat minimal dua masa haid yang sah agar perkiraan siklus berikutnya dapat dihitung.</div>';
-    }
-
-    body.innerHTML = cardsHtml + chartHtml + predictHtml;
-    checkNotifications(predictedStart, validEpisodes);
-  }
-
-  // ================= NOTIFIKASI =================
-  function dismissNotifBanner(){ document.getElementById('notifBanner').style.display = 'none'; }
-
-  function showNotifBanner(text){
-    document.getElementById('notifBannerText').innerHTML = text;
-    document.getElementById('notifBanner').style.display = 'flex';
-  }
-
-  function checkNotifications(predictedStart, validEpisodes){
-    if(!settings.notifEnabled) return;
-    const today = new Date(); today.setHours(0,0,0,0);
-
-    if(predictedStart){
-      const daysLeft = Math.round((predictedStart - today)/DAY_MS);
-      if(daysLeft >= 0 && daysLeft <= settings.remindDaysBefore){
-        const msg = `Perkiraan haid berikutnya sekitar <b>${daysLeft} hari lagi</b> (${fmt(predictedStart)}). Siapkan keperluan Anda.`;
-        showNotifBanner(msg);
-        fireBrowserNotification('Perkiraan Haid', 'Perkiraan haid berikutnya sekitar ' + daysLeft + ' hari lagi.');
-        return;
-      }
-    }
-    // pengingat saat masa suci baru saja genap (dari waitRanges yang sudah tidak pending)
-    const { result } = computeStats();
-    const justCompleted = (result.waitRanges||[]).find(w=>!w.pending && Math.round((today - w.end)/DAY_MS) <= 1 && Math.round((today - w.end)/DAY_MS) >= 0);
-    if(justCompleted){
-      showNotifBanner('Masa suci Anda telah genap 15 hari. Darah yang keluar setelah ini (bila ada) dapat dihukumi sebagai masa haid baru.');
-    }
-  }
-
-  function fireBrowserNotification(title, body){
-    if(typeof Notification === 'undefined') return;
-    if(Notification.permission === 'granted'){
-      try{ new Notification(title, { body }); }catch(e){ /* beberapa lingkungan sandbox menolak Notification API */ }
-    }
-  }
-
-  // ================= PANEL KEAMANAN & PRIVASI (pengaturan) =================
-  const pinToggleEl = document.getElementById('pinToggle');
-  const notifToggleEl = document.getElementById('notifToggle');
-
-  function syncSecurityUI(){
-    if(pinToggleEl) pinToggleEl.checked = !!securityState.pinEnabled;
-    if(notifToggleEl) notifToggleEl.checked = !!settings.notifEnabled;
-  }
-
-  if(pinToggleEl) pinToggleEl.addEventListener('change', async (e)=>{
-    if(e.target.checked){
-      showLock('create');
-    } else {
-      if(confirm('Nonaktifkan kunci PIN untuk aplikasi ini?')){
-        securityState = { pinHash:null, pinEnabled:false, asked:true };
-        await saveSecurity(securityState);
-      } else { e.target.checked = true; }
-    }
-  });
-
-  if(notifToggleEl) notifToggleEl.addEventListener('change', async (e)=>{
-    settings.notifEnabled = e.target.checked;
-    if(settings.notifEnabled && typeof Notification !== 'undefined' && Notification.permission === 'default'){
-      try{ await Notification.requestPermission(); }catch(err){ /* diabaikan bila tidak didukung */ }
-    }
-    saveData();
-    renderStats();
-  });
-
-  const changePinBtnEl = document.getElementById('changePinBtn');
-  if(changePinBtnEl) changePinBtnEl.addEventListener('click', ()=> showLock('create'));
-
-  const wipeBtnEl = document.getElementById('wipeBtn');
-  if(wipeBtnEl) wipeBtnEl.addEventListener('click', async ()=>{
-    if(confirm('Ini akan menghapus SELURUH data (tanda haid/nifas, catatan gejala, dan PIN) dari akun ini secara permanen. Lanjutkan?')){
-      marks = {}; notes = {}; mode = 'haid';
-      settings = { notifEnabled:false, remindDaysBefore:3, pinEnabled:false };
-      securityState = { pinHash:null, pinEnabled:false };
-      await saveSecurity(securityState);
-      await saveData();
-      syncSecurityUI();
+    if(confirm('Hapus semua tanda yang sudah dibuat? Ini akan menghapusnya dari database secara permanen.')){
+      marks = {};
       render();
-      showSaveStatus('Semua data telah dihapus');
+      deleteAllMarks();
     }
   });
 
@@ -1294,21 +906,114 @@
     const result = computeTimeline();
     renderMonthlyKeterangan(result);
     renderEpisodes(result);
-    populateNoteDateSelect();
-    renderNoteList();
-    renderStats();
   }
 
-  // ================= START APLIKASI (setelah login/lewati PIN) =================
-  function startApp(){
+  // ================= AUTENTIKASI (Supabase Auth) =================
+  let authMode = 'login'; // 'login' | 'register'
+
+  const authScreen   = document.getElementById('authScreen');
+  const appWrap      = document.getElementById('appWrap');
+  const authTitle    = document.getElementById('authTitle');
+  const authDesc     = document.getElementById('authDesc');
+  const authError    = document.getElementById('authError');
+  const authMsg      = document.getElementById('authMsg');
+  const authSubmitBtn= document.getElementById('authSubmitBtn');
+  const authSwitchText = document.getElementById('authSwitchText');
+  const authSwitchLink = document.getElementById('authSwitchLink');
+  const userEmailLabel = document.getElementById('userEmailLabel');
+
+  function setAuthMode(m){
+    authMode = m;
+    authError.textContent = '';
+    authMsg.textContent = '';
+    if(m === 'login'){
+      authTitle.textContent = 'Masuk';
+      authDesc.textContent = 'Masuk untuk menyimpan catatan Anda ke database dan membukanya kembali di perangkat mana pun.';
+      authSubmitBtn.textContent = 'Masuk';
+      authSwitchText.innerHTML = 'Belum punya akun? <a id="authSwitchLink">Daftar di sini</a>';
+    } else {
+      authTitle.textContent = 'Daftar Akun';
+      authDesc.textContent = 'Buat akun baru untuk mulai mencatat masa haid/nifas Anda secara aman.';
+      authSubmitBtn.textContent = 'Daftar';
+      authSwitchText.innerHTML = 'Sudah punya akun? <a id="authSwitchLink">Masuk di sini</a>';
+    }
+    document.getElementById('authSwitchLink').addEventListener('click', ()=> setAuthMode(m==='login' ? 'register' : 'login'));
+  }
+  authSwitchLink.addEventListener('click', ()=> setAuthMode('register'));
+
+  authSubmitBtn.addEventListener('click', async ()=>{
+    const email = document.getElementById('authEmail').value.trim();
+    const password = document.getElementById('authPassword').value;
+    authError.textContent = '';
+    authMsg.textContent = '';
+
+    if(!email || !password){ authError.textContent = 'Email dan kata sandi wajib diisi.'; return; }
+    if(password.length < 6){ authError.textContent = 'Kata sandi minimal 6 karakter.'; return; }
+
+    authSubmitBtn.disabled = true;
+    authSubmitBtn.textContent = 'Memproses...';
+
+    try{
+      if(authMode === 'login'){
+        const { data, error } = await sb.auth.signInWithPassword({ email, password });
+        if(error){ authError.textContent = error.message; return; }
+        currentUser = data.user;
+        await enterApp();
+      } else {
+        const { data, error } = await sb.auth.signUp({ email, password });
+        if(error){ authError.textContent = error.message; return; }
+        if(data.session){
+          currentUser = data.user;
+          await enterApp();
+        } else {
+          authMsg.textContent = 'Akun dibuat. Silakan cek email Anda untuk verifikasi, lalu masuk.';
+          setAuthMode('login');
+        }
+      }
+    } finally {
+      authSubmitBtn.disabled = false;
+      authSubmitBtn.textContent = authMode === 'login' ? 'Masuk' : 'Daftar';
+    }
+  });
+
+  document.getElementById('logoutBtn').addEventListener('click', async ()=>{
+    await sb.auth.signOut();
+    currentUser = null;
+    appWrap.style.display = 'none';
+    authScreen.style.display = 'flex';
+    document.getElementById('authEmail').value = '';
+    document.getElementById('authPassword').value = '';
+    setAuthMode('login');
+  });
+
+  async function enterApp(){
+    authScreen.style.display = 'none';
+    appWrap.style.display = 'block';
+    userEmailLabel.textContent = currentUser.email;
+    await loadData();
     document.getElementById('modeHaid').classList.toggle('active', mode==='haid');
     document.getElementById('modeNifas').classList.toggle('active', mode==='nifas');
-    syncSecurityUI();
     renderHashiyah();
     render();
   }
 
-  initSecurityGate();
+  // Cek sesi yang sudah tersimpan (agar tidak perlu login ulang setiap buka website)
+  (async function initAuth(){
+    const { data } = await sb.auth.getSession();
+    if(data && data.session){
+      currentUser = data.session.user;
+      await enterApp();
+    }
+    // jika belum ada sesi, authScreen (default tampil) tetap ditampilkan menunggu login
+  })();
+
+  sb.auth.onAuthStateChange((_event, session)=>{
+    if(!session){
+      currentUser = null;
+      appWrap.style.display = 'none';
+      authScreen.style.display = 'flex';
+    }
+  });
 })();
 </script>
 </body>
